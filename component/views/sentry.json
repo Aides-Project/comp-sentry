@@ -1,0 +1,227 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.sentry.name",
+  "accessibility": "@l10n:page.access",
+  "emptyState": "@l10n:page.empty",
+  "errorState": "@l10n:page.error",
+  "configuration": {
+    "type": "object",
+    "properties": {
+      "resource": {
+        "type": "string",
+        "minLength": 5,
+        "maxLength": 512,
+        "format": "resource",
+        "title": "@l10n:page.resource",
+        "description": "@l10n:page.resourceHint"
+      }
+    },
+    "required": [
+      "resource"
+    ],
+    "additionalProperties": false
+  },
+  "state": {
+    "resource": "",
+    "days": "7",
+    "version": "",
+    "page": "1"
+  },
+  "actions": [
+    {
+      "id": "issues",
+      "operation": "issues",
+      "name": "@l10n:page.action.issues",
+      "input": {
+        "resource": "$state.resource",
+        "days": "$state.days",
+        "version": "$state.version",
+        "page": "$state.page"
+      }
+    },
+    {
+      "id": "trend",
+      "operation": "trend",
+      "name": "@l10n:page.action.trend",
+      "input": {
+        "resource": "$state.resource",
+        "days": "$state.days"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "id": "resource",
+      "title": "@l10n:page.resource"
+    },
+    {
+      "type": "form",
+      "title": "@l10n:page.scope",
+      "children": [
+        {
+          "type": "picker",
+          "id": "days",
+          "title": "@l10n:page.field.days",
+          "required": true,
+          "options": [
+            "1",
+            "7",
+            "14",
+            "30"
+          ],
+          "optionLabels": [
+            "@l10n:page.days.1",
+            "@l10n:page.days.7",
+            "@l10n:page.days.14",
+            "@l10n:page.days.30"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "@l10n:page.grant"
+        }
+      ]
+    },
+    {
+      "type": "form",
+      "title": "@l10n:page.search",
+      "children": [
+        {
+          "type": "input",
+          "id": "version",
+          "title": "@l10n:page.field.version"
+        },
+        {
+          "type": "text",
+          "text": "@l10n:page.versionHint"
+        },
+        {
+          "type": "picker",
+          "id": "page",
+          "title": "@l10n:page.field.page",
+          "required": true,
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20"
+          ]
+        },
+        {
+          "type": "text",
+          "text": "@l10n:page.pageHint"
+        },
+        {
+          "type": "button",
+          "action": "issues",
+          "title": "@l10n:page.action.issues"
+        }
+      ]
+    },
+    {
+      "type": "result",
+      "action": "issues",
+      "title": "@l10n:page.list",
+      "itemsKey": "items",
+      "fields": [
+        "id",
+        "kind",
+        "count",
+        "firstSeen",
+        "lastSeen",
+        "link"
+      ],
+      "columns": {
+        "id": {
+          "label": "@l10n:page.col.id"
+        },
+        "kind": {
+          "label": "@l10n:page.col.kind"
+        },
+        "count": {
+          "label": "@l10n:page.col.count",
+          "format": "decimal",
+          "scale": 0
+        },
+        "firstSeen": {
+          "label": "@l10n:page.col.firstSeen",
+          "format": "dateTime",
+          "timeZone": "UTC"
+        },
+        "lastSeen": {
+          "label": "@l10n:page.col.lastSeen",
+          "format": "dateTime",
+          "timeZone": "UTC"
+        },
+        "link": {
+          "label": "@l10n:page.col.link"
+        }
+      }
+    },
+    {
+      "type": "form",
+      "title": "@l10n:page.comparison",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:page.compareHint"
+        },
+        {
+          "type": "button",
+          "action": "trend",
+          "title": "@l10n:page.action.trend"
+        }
+      ]
+    },
+    {
+      "type": "result",
+      "action": "trend",
+      "title": "@l10n:page.totals",
+      "itemsKey": "items",
+      "fields": [
+        "current",
+        "previous",
+        "delta"
+      ],
+      "columns": {
+        "current": {
+          "label": "@l10n:page.col.current",
+          "format": "decimal",
+          "scale": 0
+        },
+        "previous": {
+          "label": "@l10n:page.col.previous",
+          "format": "decimal",
+          "scale": 0
+        },
+        "delta": {
+          "label": "@l10n:page.col.delta",
+          "format": "decimal",
+          "scale": 0,
+          "signed": true
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "@l10n:page.missing"
+    }
+  ]
+}
