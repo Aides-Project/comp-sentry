@@ -27,7 +27,7 @@ Each page shows up to ten issues. The host checks up to 200 issues per window. F
 
 ## Requirements
 
-Use Aides 0.8.3 or later with presentation v4, the Sentry adapter and matching `service:1`, `ecosystemServices:2` and `serviceGroups:1` on the client and workspace host. Upgrade incompatible devices first. Live reads require network access to Sentry Cloud and a permitted organization. Your organization's service plan, retention and rate limits apply. This local build has no public sign-in, self-hosted endpoint or MCP access. If access is unavailable, check eligibility with your administrator.
+Use Aides 0.8.3 or later with presentation v4, the Sentry adapter and matching `service:1`, `ecosystemServices:2` and `serviceGroups:1` on the client and workspace host. Upgrade incompatible devices first. Live reads require network access to Sentry Cloud and a permitted organization. Your organization's service plan, retention and rate limits apply. This component has no public sign-in, self-hosted endpoint or MCP access. If access is unavailable, check eligibility with your administrator.
 
 ## Permissions
 
@@ -37,7 +37,7 @@ Browser links use separate browser permissions. This component cannot close issu
 
 ## Development
 
-Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26). Repeat with the reviewed candidate tools for service group negotiation. Keep all workflow pins unchanged until a compatible public revision is approved.
+Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. Before installation, check that `inspect` lists service v1, ecosystemServices v2 and serviceGroups v1 under hostRequirements.
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect
@@ -51,7 +51,7 @@ node "$AIDES_COMPONENT_CLI" package component dist
 node "$AIDES_COMPONENT_CLI" verify dist/sentry-1.0.0.zip dist/sentry-1.0.0.zip.sha256
 ~~~
 
-With the candidate CLI, set AIDES_DEBUG_SERVER to a matching debug executable. Test installation in a fresh workspace without a real connection. Follow the [connection checklist](CONNECTION.md) for separate service verification.
+Set AIDES_DEBUG_SERVER to a matching debug executable. Test installation in a fresh workspace without a real connection. Follow the [connection checklist](CONNECTION.md) for separate service verification.
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect dist/sentry-1.0.0.zip
