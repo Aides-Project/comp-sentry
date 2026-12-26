@@ -1,0 +1,816 @@
+[
+  {
+    "connector": "sentry",
+    "operation": "issues",
+    "caller": "view",
+    "input": {
+      "resource": "12/34/production"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "sentry",
+    "operation": "issues",
+    "caller": "view",
+    "input": {
+      "resource": "12/34/production",
+      "days": "14",
+      "version": "1.0.2",
+      "page": "2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "sentry",
+    "operation": "detail",
+    "caller": "view",
+    "input": {
+      "resource": "12/34/production",
+      "id": "77"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "sentry",
+    "operation": "detail",
+    "caller": "view",
+    "input": {
+      "resource": "12/34/production",
+      "id": "77",
+      "days": "14",
+      "version": "1.0.2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "sentry",
+    "operation": "trend",
+    "caller": "view",
+    "input": {
+      "resource": "12/34/production"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "sentry",
+    "operation": "trend",
+    "caller": "view",
+    "input": {
+      "resource": "12/34/production",
+      "days": "14"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "sentry",
+    "operation": "issues",
+    "caller": "view",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "sentry",
+    "operation": "issues",
+    "caller": "view",
+    "input": {
+      "resource": "12/34/production",
+      "shortIdLookup": "1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "sentry",
+    "operation": "issues",
+    "caller": "view",
+    "input": {
+      "resource": "12/34/production",
+      "url": "https://example.org"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "sentry",
+    "operation": "issues",
+    "caller": "view",
+    "input": {
+      "resource": "12/34/production",
+      "days": "60"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "sentry",
+    "operation": "issues",
+    "caller": "view",
+    "input": {
+      "resource": "12/34/production",
+      "query": "is:resolved"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "sentry",
+    "operation": "issues",
+    "caller": "view",
+    "input": {
+      "resource": "12/34/production",
+      "page": "21"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "sentry",
+    "operation": "detail",
+    "caller": "view",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "sentry",
+    "operation": "detail",
+    "caller": "view",
+    "input": {
+      "resource": "12/34/production",
+      "id": "77",
+      "shortIdLookup": "1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "sentry",
+    "operation": "detail",
+    "caller": "view",
+    "input": {
+      "resource": "12/34/production",
+      "id": "77",
+      "url": "https://example.org"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "sentry",
+    "operation": "detail",
+    "caller": "view",
+    "input": {
+      "resource": "12/34/production",
+      "id": "77",
+      "days": "60"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "sentry",
+    "operation": "detail",
+    "caller": "view",
+    "input": {
+      "resource": "12/34/production",
+      "id": "77",
+      "query": "is:resolved"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "sentry",
+    "operation": "detail",
+    "caller": "view",
+    "input": {
+      "resource": "12/34/production"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "sentry",
+    "operation": "trend",
+    "caller": "view",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "sentry",
+    "operation": "trend",
+    "caller": "view",
+    "input": {
+      "resource": "12/34/production",
+      "shortIdLookup": "1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "sentry",
+    "operation": "trend",
+    "caller": "view",
+    "input": {
+      "resource": "12/34/production",
+      "url": "https://example.org"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "sentry",
+    "operation": "trend",
+    "caller": "view",
+    "input": {
+      "resource": "12/34/production",
+      "days": "60"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "sentry",
+    "operation": "trend",
+    "caller": "view",
+    "input": {
+      "resource": "12/34/production",
+      "query": "is:resolved"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "sentry",
+    "operation": "trend",
+    "caller": "view",
+    "input": {
+      "resource": "12/34/production",
+      "page": "21"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "sentry",
+    "operation": "issues",
+    "caller": "view",
+    "input": {
+      "resource": "12/34/production"
+    },
+    "expect": "accept",
+    "output": {
+      "source": "sentry",
+      "organization": "12",
+      "project": "34",
+      "environment": "production",
+      "days": 7,
+      "start": "2026-12-02T00:00:00Z",
+      "end": "2026-12-09T00:00:00Z",
+      "fetched": "2026-12-09T00:00:00Z",
+      "status": "ok",
+      "items": [
+        {
+          "id": "77",
+          "kind": "regression",
+          "firstSeen": "2026-11-01T00:00:00Z",
+          "lastSeen": "2026-12-08T00:00:00Z",
+          "count": 42,
+          "link": "https://sentry.io/organizations/12/issues/77/"
+        }
+      ],
+      "resource": "12/34/production"
+    }
+  },
+  {
+    "connector": "sentry",
+    "operation": "issues",
+    "caller": "agent",
+    "input": {
+      "resource": "12/34/production"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "sentry",
+    "operation": "issues",
+    "caller": "automation",
+    "input": {
+      "resource": "12/34/production"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "sentry",
+    "operation": "issues",
+    "caller": "script",
+    "input": {
+      "resource": "12/34/production"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "sentry",
+    "operation": "issues",
+    "caller": "widget",
+    "input": {
+      "resource": "12/34/production"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "sentry",
+    "operation": "issues",
+    "caller": "view",
+    "input": {
+      "resource": "12/34/production"
+    },
+    "expect": "deny",
+    "output": {
+      "source": "sentry",
+      "organization": "12",
+      "project": "34",
+      "environment": "production",
+      "days": 7,
+      "start": "2026-12-02T00:00:00Z",
+      "end": "2026-12-09T00:00:00Z",
+      "fetched": "2026-12-09T00:00:00Z",
+      "status": "ok",
+      "items": [
+        {
+          "id": "77",
+          "kind": "regression",
+          "firstSeen": "2026-11-01T00:00:00Z",
+          "lastSeen": "2026-12-08T00:00:00Z",
+          "count": 42,
+          "link": "https://sentry.io/organizations/12/issues/77/",
+          "message": "synthetic"
+        }
+      ],
+      "resource": "12/34/production"
+    }
+  },
+  {
+    "connector": "sentry",
+    "operation": "issues",
+    "caller": "view",
+    "input": {
+      "resource": "12/34/production",
+      "action": "resolve"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "sentry",
+    "operation": "detail",
+    "caller": "view",
+    "input": {
+      "resource": "12/34/production",
+      "id": "77"
+    },
+    "expect": "accept",
+    "output": {
+      "source": "sentry",
+      "organization": "12",
+      "project": "34",
+      "environment": "production",
+      "days": 7,
+      "start": "2026-12-02T00:00:00Z",
+      "end": "2026-12-09T00:00:00Z",
+      "fetched": "2026-12-09T00:00:00Z",
+      "status": "ok",
+      "frames": [
+        {
+          "index": 1,
+          "line": 45,
+          "column": 1,
+          "inApp": true
+        }
+      ],
+      "items": [
+        {
+          "id": "77",
+          "kind": "regression",
+          "firstSeen": "2026-11-01T00:00:00Z",
+          "lastSeen": "2026-12-08T00:00:00Z",
+          "count": 42,
+          "link": "https://sentry.io/organizations/12/issues/77/",
+          "firstRelease": "1.0.2",
+          "association": "none",
+          "frames": [
+            {
+              "index": 1,
+              "line": 45,
+              "column": 1,
+              "inApp": true
+            }
+          ]
+        }
+      ],
+      "resource": "12/34/production"
+    }
+  },
+  {
+    "connector": "sentry",
+    "operation": "detail",
+    "caller": "agent",
+    "input": {
+      "resource": "12/34/production",
+      "id": "77"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "sentry",
+    "operation": "detail",
+    "caller": "automation",
+    "input": {
+      "resource": "12/34/production",
+      "id": "77"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "sentry",
+    "operation": "detail",
+    "caller": "script",
+    "input": {
+      "resource": "12/34/production",
+      "id": "77"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "sentry",
+    "operation": "detail",
+    "caller": "widget",
+    "input": {
+      "resource": "12/34/production",
+      "id": "77"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "sentry",
+    "operation": "detail",
+    "caller": "view",
+    "input": {
+      "resource": "12/34/production",
+      "id": "77"
+    },
+    "expect": "deny",
+    "output": {
+      "source": "sentry",
+      "organization": "12",
+      "project": "34",
+      "environment": "production",
+      "days": 7,
+      "start": "2026-12-02T00:00:00Z",
+      "end": "2026-12-09T00:00:00Z",
+      "fetched": "2026-12-09T00:00:00Z",
+      "status": "ok",
+      "frames": [
+        {
+          "index": 1,
+          "line": 45,
+          "column": 1,
+          "inApp": true
+        }
+      ],
+      "items": [
+        {
+          "id": "77",
+          "kind": "regression",
+          "firstSeen": "2026-11-01T00:00:00Z",
+          "lastSeen": "2026-12-08T00:00:00Z",
+          "count": 42,
+          "link": "https://sentry.io/organizations/12/issues/77/",
+          "firstRelease": "1.0.2",
+          "association": "none",
+          "frames": [
+            {
+              "index": 1,
+              "line": 45,
+              "column": 1,
+              "inApp": true
+            }
+          ],
+          "message": "synthetic"
+        }
+      ],
+      "resource": "12/34/production"
+    }
+  },
+  {
+    "connector": "sentry",
+    "operation": "detail",
+    "caller": "view",
+    "input": {
+      "resource": "12/34/production",
+      "id": "77",
+      "action": "resolve"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "sentry",
+    "operation": "trend",
+    "caller": "view",
+    "input": {
+      "resource": "12/34/production"
+    },
+    "expect": "accept",
+    "output": {
+      "source": "sentry",
+      "organization": "12",
+      "project": "34",
+      "environment": "production",
+      "days": 7,
+      "start": "2026-12-02T00:00:00Z",
+      "end": "2026-12-09T00:00:00Z",
+      "fetched": "2026-12-09T00:00:00Z",
+      "status": "ok",
+      "items": [
+        {
+          "current": 3,
+          "previous": 2,
+          "delta": 1
+        }
+      ],
+      "resource": "12/34/production"
+    }
+  },
+  {
+    "connector": "sentry",
+    "operation": "trend",
+    "caller": "agent",
+    "input": {
+      "resource": "12/34/production"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "sentry",
+    "operation": "trend",
+    "caller": "automation",
+    "input": {
+      "resource": "12/34/production"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "sentry",
+    "operation": "trend",
+    "caller": "script",
+    "input": {
+      "resource": "12/34/production"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "sentry",
+    "operation": "trend",
+    "caller": "widget",
+    "input": {
+      "resource": "12/34/production"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "sentry",
+    "operation": "trend",
+    "caller": "view",
+    "input": {
+      "resource": "12/34/production"
+    },
+    "expect": "deny",
+    "output": {
+      "source": "sentry",
+      "organization": "12",
+      "project": "34",
+      "environment": "production",
+      "days": 7,
+      "start": "2026-12-02T00:00:00Z",
+      "end": "2026-12-09T00:00:00Z",
+      "fetched": "2026-12-09T00:00:00Z",
+      "status": "ok",
+      "items": [
+        {
+          "current": 3,
+          "previous": 2,
+          "delta": 1,
+          "message": "synthetic"
+        }
+      ],
+      "resource": "12/34/production"
+    }
+  },
+  {
+    "connector": "sentry",
+    "operation": "trend",
+    "caller": "view",
+    "input": {
+      "resource": "12/34/production",
+      "action": "resolve"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "sentry",
+    "operation": "detail",
+    "caller": "view",
+    "input": {
+      "resource": "12/34/production",
+      "id": "77"
+    },
+    "expect": "deny",
+    "output": {
+      "source": "sentry",
+      "organization": "12",
+      "project": "34",
+      "environment": "production",
+      "days": 7,
+      "start": "2026-12-02T00:00:00Z",
+      "end": "2026-12-09T00:00:00Z",
+      "fetched": "2026-12-09T00:00:00Z",
+      "status": "ok",
+      "frames": [
+        {
+          "index": 1,
+          "line": 45,
+          "column": 1,
+          "inApp": true
+        }
+      ],
+      "items": [
+        {
+          "id": "77",
+          "kind": "regression",
+          "firstSeen": "2026-11-01T00:00:00Z",
+          "lastSeen": "2026-12-08T00:00:00Z",
+          "count": 42,
+          "link": "https://sentry.io/organizations/12/issues/77/",
+          "firstRelease": "1.0.2",
+          "association": "none",
+          "frames": [
+            {
+              "index": 1,
+              "line": 45,
+              "column": 1,
+              "inApp": true,
+              "vars": {
+                "local": "synthetic"
+              }
+            }
+          ]
+        }
+      ],
+      "resource": "12/34/production"
+    }
+  },
+  {
+    "connector": "sentry",
+    "operation": "trend",
+    "caller": "widget",
+    "input": {
+      "resource": "12/34/production"
+    },
+    "expect": "accept",
+    "output": {
+      "source": "sentry",
+      "organization": "12",
+      "project": "34",
+      "environment": "production",
+      "days": 7,
+      "start": "2026-12-02T00:00:00Z",
+      "end": "2026-12-09T00:00:00Z",
+      "fetched": "2026-12-09T00:00:00Z",
+      "status": "offline",
+      "items": [],
+      "resource": "12/34/production"
+    }
+  },
+  {
+    "connector": "sentry",
+    "operation": "trend",
+    "caller": "widget",
+    "input": {
+      "resource": "12/34/production"
+    },
+    "expect": "accept",
+    "output": {
+      "source": "sentry",
+      "organization": "12",
+      "project": "34",
+      "environment": "production",
+      "days": 7,
+      "start": "2026-12-02T00:00:00Z",
+      "end": "2026-12-09T00:00:00Z",
+      "fetched": "2026-12-09T00:00:00Z",
+      "status": "forbidden",
+      "items": [],
+      "resource": "12/34/production"
+    }
+  },
+  {
+    "connector": "sentry",
+    "operation": "trend",
+    "caller": "widget",
+    "input": {
+      "resource": "12/34/production"
+    },
+    "expect": "accept",
+    "output": {
+      "source": "sentry",
+      "organization": "12",
+      "project": "34",
+      "environment": "production",
+      "days": 7,
+      "start": "2026-12-02T00:00:00Z",
+      "end": "2026-12-09T00:00:00Z",
+      "fetched": "2026-12-09T00:00:00Z",
+      "status": "partial",
+      "items": [],
+      "resource": "12/34/production"
+    }
+  },
+  {
+    "connector": "sentry",
+    "operation": "trend",
+    "caller": "widget",
+    "input": {
+      "resource": "12/34/production"
+    },
+    "expect": "accept",
+    "output": {
+      "source": "sentry",
+      "organization": "12",
+      "project": "34",
+      "environment": "production",
+      "days": 7,
+      "start": "2026-12-02T00:00:00Z",
+      "end": "2026-12-09T00:00:00Z",
+      "fetched": "2026-12-09T00:00:00Z",
+      "status": "rateLimited",
+      "items": [],
+      "resource": "12/34/production",
+      "retryAfter": 60
+    }
+  },
+  {
+    "connector": "sentry",
+    "operation": "trend",
+    "caller": "widget",
+    "input": {
+      "resource": "12/34/production"
+    },
+    "expect": "accept",
+    "output": {
+      "source": "sentry",
+      "organization": "12",
+      "project": "34",
+      "environment": "production",
+      "days": 7,
+      "start": "2026-12-02T00:00:00Z",
+      "end": "2026-12-09T00:00:00Z",
+      "fetched": "2026-12-09T00:00:00Z",
+      "status": "unavailable",
+      "items": [],
+      "resource": "12/34/production"
+    }
+  },
+  {
+    "connector": "sentry",
+    "operation": "trend",
+    "caller": "widget",
+    "input": {
+      "resource": "12/34/production"
+    },
+    "expect": "accept",
+    "output": {
+      "source": "sentry",
+      "organization": "12",
+      "project": "34",
+      "environment": "production",
+      "days": 7,
+      "start": "2026-12-02T00:00:00Z",
+      "end": "2026-12-09T00:00:00Z",
+      "fetched": "2026-12-09T00:00:00Z",
+      "status": "ok",
+      "items": [
+        {
+          "current": 0,
+          "previous": 0,
+          "delta": 0
+        }
+      ],
+      "resource": "12/34/production"
+    }
+  },
+  {
+    "connector": "sentry",
+    "operation": "issues",
+    "caller": "view",
+    "input": {
+      "resource": "12/34/production"
+    },
+    "expect": "accept",
+    "output": {
+      "source": "sentry",
+      "organization": "12",
+      "project": "34",
+      "environment": "production",
+      "days": 7,
+      "start": "2026-12-02T00:00:00Z",
+      "end": "2026-12-09T00:00:00Z",
+      "fetched": "2026-12-09T00:00:00Z",
+      "status": "empty",
+      "items": [],
+      "resource": "12/34/production"
+    }
+  }
+]

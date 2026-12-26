@@ -1,16 +1,27 @@
 {
   "schemaVersion": 1,
   "id": "sentry",
-  "name": "sentry",
+  "name": "Sentry",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
+  "minAidesVersion": "0.8.3",
   "description": "Review redacted Sentry issues, regressions and releases by project.",
   "license": "MIT",
-  "skills": [
+  "keywords": [
+    "Sentry",
+    "error tracking",
+    "regressions",
+    "releases",
+    "stack frames",
+    "错误追踪",
+    "回归",
+    "发布版本",
+    "栈帧"
+  ],
+  "connectors": [
     {
-      "id": "example",
-      "name": "Edit prose",
-      "entry": "skills/example/SKILL.md"
+      "id": "sentry",
+      "name": "Sentry issues and events",
+      "entry": "connector/sentry.json"
     }
   ]
 }
