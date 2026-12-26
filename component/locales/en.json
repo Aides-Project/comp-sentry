@@ -61,5 +61,14 @@
   "page.detail": "Issue and release history",
   "page.frames": "Redacted stack positions",
   "page.frameHint": "Only the latest matching event contributes stack positions, up to 12. A missing release or an expired event can leave gaps.",
-  "page.links": "A mapped commit or deployment cannot establish the cause. Before opening an original, confirm the destination and browser account. Access is checked separately."
+  "page.links": "A mapped commit or deployment cannot establish the cause. Before opening an original, confirm the destination and browser account. Access is checked separately.",
+  "widget.sentry.name": "Sentry unresolved issues",
+  "tile.access": "Compare unresolved issues across two weeks. Open the heading to review the same project and environment in Sentry.",
+  "tile.resource": "Sentry project and environment",
+  "tile.hint": "Select the same authorized resource as in the Sentry view. Never enter a token here.",
+  "tile.check": "Check weekly trend",
+  "tile.empty": "No comparison is available. Check the project and environment in the Sentry view.",
+  "tile.error": "Counts are unknown. Check the connection and trend permission in Area Settings before retrying.",
+  "tile.coverage": "Compares the last 7 days with the previous 7 in UTC. Each period counts distinct issues seen then that remain unresolved now. For incomplete results, try a shorter period in the Sentry view.",
+  "tile.upgrade": "If the check button is missing, update Aides on this device and the workspace host."
 }

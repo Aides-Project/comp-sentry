@@ -33,5 +33,15 @@
         "connector:sentry"
       ]
     }
+  ],
+  "widgets": [
+    {
+      "id": "sentry",
+      "name": "Sentry unresolved issues",
+      "entry": "widgets/sentry.json",
+      "requires": [
+        "connector:sentry"
+      ]
+    }
   ]
 }
