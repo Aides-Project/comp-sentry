@@ -25,7 +25,8 @@
     "resource": "",
     "days": "7",
     "version": "",
-    "page": "1"
+    "page": "1",
+    "id": ""
   },
   "actions": [
     {
@@ -37,6 +38,17 @@
         "days": "$state.days",
         "version": "$state.version",
         "page": "$state.page"
+      }
+    },
+    {
+      "id": "detail",
+      "operation": "detail",
+      "name": "@l10n:page.action.detail",
+      "input": {
+        "resource": "$state.resource",
+        "days": "$state.days",
+        "version": "$state.version",
+        "id": "$state.id"
       }
     },
     {
@@ -174,6 +186,134 @@
           "label": "@l10n:page.col.link"
         }
       }
+    },
+    {
+      "type": "form",
+      "title": "@l10n:page.investigate",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:page.classification"
+        },
+        {
+          "type": "input",
+          "id": "id",
+          "title": "@l10n:page.col.id"
+        },
+        {
+          "type": "text",
+          "text": "@l10n:page.issueHint"
+        },
+        {
+          "type": "button",
+          "action": "detail",
+          "title": "@l10n:page.action.detail"
+        }
+      ]
+    },
+    {
+      "type": "result",
+      "action": "detail",
+      "title": "@l10n:page.detail",
+      "itemsKey": "items",
+      "fields": [
+        "id",
+        "kind",
+        "count",
+        "firstSeen",
+        "lastSeen",
+        "firstRelease",
+        "release",
+        "eventDate",
+        "association",
+        "commit",
+        "link",
+        "github",
+        "vercel"
+      ],
+      "columns": {
+        "id": {
+          "label": "@l10n:page.col.id"
+        },
+        "kind": {
+          "label": "@l10n:page.col.kind"
+        },
+        "count": {
+          "label": "@l10n:page.col.count",
+          "format": "decimal",
+          "scale": 0
+        },
+        "firstSeen": {
+          "label": "@l10n:page.col.firstSeen",
+          "format": "dateTime",
+          "timeZone": "UTC"
+        },
+        "lastSeen": {
+          "label": "@l10n:page.col.lastSeen",
+          "format": "dateTime",
+          "timeZone": "UTC"
+        },
+        "firstRelease": {
+          "label": "@l10n:page.col.firstRelease"
+        },
+        "release": {
+          "label": "@l10n:page.col.release"
+        },
+        "eventDate": {
+          "label": "@l10n:page.col.eventDate",
+          "format": "dateTime",
+          "timeZone": "UTC"
+        },
+        "association": {
+          "label": "@l10n:page.col.association"
+        },
+        "commit": {
+          "label": "@l10n:page.col.commit"
+        },
+        "link": {
+          "label": "@l10n:page.col.link"
+        },
+        "github": {
+          "label": "@l10n:page.col.github"
+        },
+        "vercel": {
+          "label": "@l10n:page.col.vercel"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "detail",
+      "title": "@l10n:page.frames",
+      "itemsKey": "frames",
+      "fields": [
+        "index",
+        "line",
+        "column",
+        "inApp"
+      ],
+      "columns": {
+        "index": {
+          "label": "@l10n:page.col.index"
+        },
+        "line": {
+          "label": "@l10n:page.col.line"
+        },
+        "column": {
+          "label": "@l10n:page.col.column"
+        },
+        "inApp": {
+          "label": "@l10n:page.col.inApp"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "@l10n:page.frameHint"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:page.links"
     },
     {
       "type": "form",
