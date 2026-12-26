@@ -70,5 +70,6 @@
   "tile.empty": "No comparison is available. Check the project and environment in the Sentry view.",
   "tile.error": "Counts are unknown. Check the connection and trend permission in Area Settings before retrying.",
   "tile.coverage": "Compares the last 7 days with the previous 7 in UTC. Each period counts distinct issues seen then that remain unresolved now. For incomplete results, try a shorter period in the Sentry view.",
-  "tile.upgrade": "If the check button is missing, update Aides on this device and the workspace host."
+  "tile.upgrade": "If the check button is missing, update Aides on this device and the workspace host.",
+  "skill.sentry.name": "Find frequent errors by first release"
 }

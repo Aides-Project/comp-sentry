@@ -43,5 +43,20 @@
         "connector:sentry"
       ]
     }
+  ],
+  "skills": [
+    {
+      "id": "sentry",
+      "name": "Find frequent errors by first release",
+      "entry": "skills/sentry/SKILL.md",
+      "aliases": [
+        "Sentry release investigation",
+        "Sentry 版本排查"
+      ],
+      "examples": [
+        "Which frequent errors first appeared in this release?",
+        "列出这个版本首次出现的高频错误"
+      ]
+    }
   ]
 }
