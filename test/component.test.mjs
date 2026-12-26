@@ -72,3 +72,30 @@ test('Missing counts are distinct from a measured zero', () => {
   }
   assert.ok(trends.some(f => f.output.status === 'ok' && f.output.items[0].current === 0))
 })
+
+test('Detail fixtures represent both a redacted event and an expired event', () => {
+  const details = fixtures.filter(c => c.operation === 'detail' && c.output && c.expect === 'accept')
+  assert.ok(details.some(c => c.output.status === 'partial'))
+  assert.ok(details.some(c => c.output.items[0].association === 'deployment'))
+  for (const {input, output} of details) {
+    assert.equal(input.resource, output.resource)
+    const [issue] = output.items
+    assert.equal(issue.id, input.id)
+    assert.deepEqual(issue.frames, output.frames)
+    if (output.status === 'partial') {
+      assert.equal(issue.eventDate, undefined)
+      assert.deepEqual(issue.frames, [])
+      assert.equal(issue.release, undefined)
+      continue
+    }
+    assert.ok(Date.parse(output.start) <= Date.parse(issue.eventDate))
+    assert.ok(Date.parse(issue.eventDate) < Date.parse(output.end))
+    if (issue.association === 'deployment') {
+      const [, , , owner, repo, team, project, deployment, sha] = input.resource.split('/')
+      assert.equal(issue.commit, sha)
+      assert.equal(issue.release.split('@').at(-1), sha)
+      assert.equal(issue.github, 'https://github.com/' + owner + '/' + repo + '/commit/' + sha)
+      assert.equal(issue.vercel, 'https://vercel.com/' + team + '/' + project + '/' + deployment)
+    }
+  }
+})

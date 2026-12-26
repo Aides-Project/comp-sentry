@@ -388,7 +388,8 @@
               "column": 1,
               "inApp": true
             }
-          ]
+          ],
+          "eventDate": "2026-12-08T00:00:00Z"
         }
       ],
       "resource": "12/34/production"
@@ -479,7 +480,8 @@
               "inApp": true
             }
           ],
-          "message": "synthetic"
+          "message": "synthetic",
+          "eventDate": "2026-12-08T00:00:00Z"
         }
       ],
       "resource": "12/34/production"
@@ -646,7 +648,8 @@
                 "local": "synthetic"
               }
             }
-          ]
+          ],
+          "eventDate": "2026-12-08T00:00:00Z"
         }
       ],
       "resource": "12/34/production"
@@ -811,6 +814,97 @@
       "status": "empty",
       "items": [],
       "resource": "12/34/production"
+    }
+  },
+  {
+    "connector": "sentry",
+    "operation": "detail",
+    "caller": "view",
+    "input": {
+      "resource": "12/34/production",
+      "id": "77"
+    },
+    "expect": "accept",
+    "output": {
+      "source": "sentry",
+      "organization": "12",
+      "project": "34",
+      "environment": "production",
+      "days": 7,
+      "start": "2026-12-02T00:00:00Z",
+      "end": "2026-12-09T00:00:00Z",
+      "fetched": "2026-12-09T00:00:00Z",
+      "status": "partial",
+      "frames": [],
+      "items": [
+        {
+          "id": "77",
+          "kind": "regression",
+          "firstSeen": "2026-11-01T00:00:00Z",
+          "lastSeen": "2026-12-08T00:00:00Z",
+          "count": 42,
+          "link": "https://sentry.io/organizations/12/issues/77/",
+          "firstRelease": "1.0.2",
+          "association": "none",
+          "frames": []
+        }
+      ],
+      "resource": "12/34/production"
+    }
+  },
+  {
+    "connector": "sentry",
+    "operation": "detail",
+    "caller": "view",
+    "input": {
+      "resource": "12/34/production/team/web/space/my-app/dpl_test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "id": "77"
+    },
+    "expect": "accept",
+    "output": {
+      "source": "sentry",
+      "organization": "12",
+      "project": "34",
+      "environment": "production",
+      "days": 7,
+      "start": "2026-12-02T00:00:00Z",
+      "end": "2026-12-09T00:00:00Z",
+      "fetched": "2026-12-09T00:00:00Z",
+      "status": "ok",
+      "frames": [
+        {
+          "index": 1,
+          "line": 45,
+          "column": 1,
+          "inApp": true
+        }
+      ],
+      "items": [
+        {
+          "id": "77",
+          "kind": "regression",
+          "firstSeen": "2026-11-01T00:00:00Z",
+          "lastSeen": "2026-12-08T00:00:00Z",
+          "count": 42,
+          "link": "https://sentry.io/organizations/12/issues/77/",
+          "firstRelease": "1.0.2",
+          "association": "deployment",
+          "frames": [
+            {
+              "index": 1,
+              "line": 45,
+              "column": 1,
+              "inApp": true
+            }
+          ],
+          "eventDate": "2026-12-08T00:00:00Z",
+          "release": "app@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "github": "https://github.com/team/web/commit/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "vercel": "https://vercel.com/space/my-app/dpl_test"
+        }
+      ],
+      "resource": "12/34/production/team/web/space/my-app/dpl_test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
     }
   }
 ]
