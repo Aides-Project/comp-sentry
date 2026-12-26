@@ -1,82 +1,68 @@
-# Writing
+# Sentry for Aides
+
+[简体中文](README.zh-Hans.md)
 
 ## Overview
 
-Writing is a sample Aides component for people who want clearer prose.
-Its **Edit prose** Skill works on a paragraph you supply in Chat. Review the
-result before using it. The Skill cannot edit a file in place.
+Investigate frequent errors after a release without bringing event logs into Chat. Pick a Sentry project and environment, find unresolved issues and check whether an older issue has returned. Service access requires an approved internal integration on a compatible host.
 
 ## Features
 
-- Rephrase a paragraph while preserving the language, meaning and tone.
-- Keep quotes, names and numbers intact.
-- Describe the main edits, or follow your requested output format.
-- Ask for the paragraph if you left it out.
+- Find unresolved errors by frequency over the last 1, 7, 14 or 30 days. Narrow the list to an exact first release. Check the issue ID, Sentry's count, first and latest occurrence times and classification. An unknown classification means Sentry supplied no recognized state.
+- Inspect one issue in the same scope. Compare its first release with the latest matching event. See up to 12 redacted stack positions. Confirm before opening a source issue, mapped GitHub commit or matching Vercel deployment. A match alone cannot establish a cause or prove browser access.
+- Compare counts of distinct issues that are still unresolved and were active in either of two adjacent UTC windows. The widget summarizes the latest seven days against the preceding seven. Issues active in both periods contribute to both counts. Past resolution status cannot be reconstructed from this comparison.
 
 ## Getting started
 
-1. Use a disposable Aides debug workspace with the Writing example installed.
-2. Add Writing to an Area and enable **Edit prose**.
-3. Select the Skill in a Chat in that Area, paste a paragraph and ask for an edit.
+1. Ask a Sentry organization Manager or Admin for a dedicated [internal integration](https://docs.sentry.io/api/guides/create-auth-token/) with read access to Issues & Events only. Get the numeric organization ID, numeric project ID and exact environment from the project owner.
+2. Enable Sentry in your Area. Connect the matching organization in Aides account settings. Use the secure internal integration token field. Choose native display, the reads you need and a resource such as `12/34/production`. Enter your own IDs in place of these synthetic ones. Only add [external mappings](CONNECTION.md) you have verified.
+3. Set **Project and environment** to that exact resource for **Sentry error investigation**. Leave the first release blank and choose **Find frequent errors** for seven days. Follow the next page if offered. Changing filters restarts the search on page 1. Select an issue in the current list to inspect its details. Enable both the list and detail reads for this step.
+4. Choose **Compare unresolved issues** for all releases over the selected duration. For a weekly comparison, add **Sentry unresolved issues** on the same connection and resource. Choose **Check weekly trend**. The change equals the current count minus the previous count. Open the heading to return to a matching view with a seven-day window, all releases and page 1. Start the next read yourself.
 
 ## Examples
 
-Try “Tighten this sentence. In the month of May we sent 23 surveys.”
+Ask “Which frequent errors first appeared in this release?” The Skill explains how to check in Aides. Keep identifiers and all results in the native view. For example, enter `app@1.2.3` as the first release on the selected project and read the frequency ranking. Verify the first release in detail. A regression may have started much earlier. The same version in another project belongs to a different search.
 
-One possible result is “In May we sent 23 surveys.” Check that the edit keeps
-the month and count. Ask for just the revised sentence to omit the explanation.
+Each page shows up to ten issues. The host checks up to 200 issues per window. For partial results, narrow the window or check Sentry directly. An expired event may leave an issue without frames. Missing totals are unknown. For a rate limit, wait for the indicated interval. After a disconnect, recheck the organization and resource before retrying.
 
 ## Requirements
 
-Use Aides 0.5.0 or later with a configured Chat model. This template is a
-development example. It has no official catalog listing or separate account.
+Use Aides 0.8.3 or later with presentation v4, the Sentry adapter and matching `service:1`, `ecosystemServices:2` and `serviceGroups:1` on the client and workspace host. Upgrade incompatible devices first. Live reads require network access to Sentry Cloud and a permitted organization. Your organization's service plan, retention and rate limits apply. This component has no public sign-in, self-hosted endpoint or MCP access. If access is unavailable, check eligibility with your administrator.
 
 ## Permissions
 
-The Skill needs no file, script or network grants. The selected Chat model
-receives the text you send. Use synthetic text when testing.
+The workspace host stores the credential and uses [event:read](https://docs.sentry.io/api/permissions/) for issue and event reads. Sentry receives the selected scope, time window, filters and requested identifiers. The host discards raw messages, paths, headers, bodies, query strings and local variables from the displayed projection. The Skill cannot query the service. Results are restricted to native display, with no model access, long-term storage, indexing, embeddings, background automation or onward sharing.
+
+Browser links use separate browser permissions. This component cannot close issues, deploy code or write releases. To stop access, remove the Area binding and disconnect the account. Revoke the token separately in Sentry. Removing the component leaves remote events intact. Review the account, resource and disabled operations after reinstalling or updating.
 
 ## Development
 
-Create a repository with **Use this template**. Clone it and follow the
-[creator checklist](CONTRIBUTING.md#creator-checklist) before submitting it
-for review. Choose one stable ID. An official project with ID
-`minute-notes` uses `comp-minute-notes` as the repository name. Set
-**About → Description** to one English sentence describing the action and its
-object. Read it back from GitHub and keep any accurate human-written description.
-
-Use Node.js 24.12 or later. Check out the exact revision shared by Checks, Release and
-Component release showcase. Run these commands from the repository root.
+Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. Before installation, check that `inspect` lists service v1, ecosystemServices v2 and serviceGroups v1 under hostRequirements.
 
 ~~~sh
-git clone https://github.com/Aides-Project/components.git .aides-tools
-git -C .aides-tools checkout --detach "$(awk -F@ '/uses: Aides-Project/{print $2}' .github/workflows/check.yml)"
-export AIDES_COMPONENT_CLI="$PWD/.aides-tools/cli/index.mts"
 node "$AIDES_COMPONENT_CLI" inspect
-node "$AIDES_COMPONENT_CLI" locales
 node "$AIDES_COMPONENT_CLI" validate
-node "$AIDES_COMPONENT_CLI" test
-node --test 'test/**/*.test.{js,mjs,cjs,ts,mts,cts}'
-node "$AIDES_COMPONENT_CLI" package
-node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
+node "$AIDES_COMPONENT_CLI" locales
+node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json
+node --test test/*.test.mjs
+node "$AIDES_COMPONENT_CLI" publication check
+node "$AIDES_COMPONENT_CLI" publication check --version 1.0.0
+node "$AIDES_COMPONENT_CLI" package component dist
+node "$AIDES_COMPONENT_CLI" verify dist/sentry-1.0.0.zip dist/sentry-1.0.0.zip.sha256
 ~~~
 
-The starter produces `dist/writing-1.0.0.zip`. Verify the
-[synthetic example](test/fixtures/edit.json) and test installation in an
-isolated workspace. Only files under `component/` enter the ZIP.
-See the [public specification](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26/specifications/v1)
-and the [optional examples](DEVELOPMENT.md) for Views, Widgets, host
-operations, OAuth and Apple services. The [reading list example](DEVELOPMENT.md#try-native-chat-cards)
-uses a separate package to demonstrate a read-only count and a change that
-requires review. It needs chat-aware tools and a compatible debug host.
+Set AIDES_DEBUG_SERVER to a matching debug executable. Test installation in a fresh workspace without a real connection. Follow the [connection checklist](CONNECTION.md) for separate service verification.
+
+~~~sh
+node "$AIDES_COMPONENT_CLI" inspect dist/sentry-1.0.0.zip
+node test/isolated.mjs dist/sentry-1.0.0.zip
+node "$(dirname "$AIDES_COMPONENT_CLI")/isolated.mts" dist/sentry-1.0.0.zip
+~~~
 
 ## Contributing
 
-Follow the [contribution and release guide](CONTRIBUTING.md) and
-[development checklist](AGENTS.md). Keep this README and the
-[changelog](CHANGELOG.md) in the repository root. New copies start with
-an empty Unreleased section. Never publish the Writing example.
+Follow the [contribution guide](CONTRIBUTING.md). Use synthetic fixtures. Test authorization failures and redaction, update both languages and record user-facing changes in the [changelog](CHANGELOG.md).
 
 ## License
 
-[MIT](LICENSE). Retain the copyright and permission notice in copies.
+[MIT](LICENSE) covers this component. Sentry data remains subject to its own terms and your organization's policies.

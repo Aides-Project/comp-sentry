@@ -7,59 +7,16 @@ Keep test accounts, generated archives and credentials out of Git.
 
 ## Creator checklist
 
-1. Use **Use this template** for a fresh repository. For an official project
-   choose a public, non-fork repository named `Aides-Project/comp-<id>`.
-   Match the short ID in `component/component.json`. Keep applicable license
-   notices and the pinned workflows. A copied name alone grants no access.
-2. Set **About → Description** on GitHub. Write one English sentence about
-   what someone can do, such as “Condense meeting notes into action items.”
-   Describe the current scope and mention pending availability where relevant.
-   Skip badges, versions, keywords and unsupported claims. Keep an accurate
-   existing description even when the manifest uses different wording.
-3. Start with the [pinned checkout](README.md#development). Replace the
-   Writing Skill, manifest, `test/writing.test.mjs`, `test/fixtures/edit.json`
-   and sample documentation together. Remove the template-only
-   `test/creator.test.mjs`. Keep only the examples you need.
-   Remove each unused folder under `examples/` with its matching test.
-   The pairs are `host` / `host.test.mjs`, `oauth` / `oauth.test.mjs`,
-   `apple` / `apple.test.mjs`, `chat` / `chat.test.mjs` and
-   `locales` / `localization.test.mjs`. The CLI creator omits those examples.
-   When adapting the reading list, copy only its runtime files, keep your
-   own manifest ID, and move the contract cases to `test/fixtures/contracts.json`.
-   Replace the generated Skill test with checks for your pages and callers.
-   Keep `test/tools.mjs` while any test imports it. Update links in
-   `DEVELOPMENT.md` or remove unused instructions.
-4. For a scratch runtime run `node "$AIDES_COMPONENT_CLI" init draft my-example`
-   in an unused location. Replace its starter and review the manifest before
-   moving the contents of `draft/` to `component/`. For each connector add
-   synthetic positive and negative cases in `test/fixtures/contracts*.json`.
-   Run `node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json`
-   for each fixture, substituting the filename.
-5. Complete the nine README sections below. The root `CHANGELOG.md` starts
-   with an empty `## Unreleased`. Add only your own changes. Keep docs and
-   all tests outside `component/`. Inspect and verify the final ZIP, install
-   it in a disposable debug workspace, then check bindings and removal.
-6. Verify that the same reviewed public tools commit supplies the shared
-   workflows in `check.yml`, `release.yml` and `showcase.yml`. For official
-   projects follow the [showcase checklist](#verify-official-release-records).
-   Independent projects leave the official job disabled by its owner guard.
+1. Preserve the `sentry` ID, `comp-sentry` repository name, license and shared workflow pins. Never publish a local development build.
+2. Suggested GitHub About text is “Review redacted Sentry issues, regressions and releases by project.” Keep an existing human description unless an edit is approved.
+3. Check the [Sentry access checklist](CONNECTION.md). Limit all three service operations to the dedicated read profile. Verify project and environment restrictions in the host. Keep raw exception content, arbitrary addresses and credentials outside the component.
+4. Update `test/fixtures/contracts.json` and test the exact callers and output projections, including denied and empty cases. Use the same CLI and SDK revision for each run. Test candidate service capabilities separately from the public workflow pin.
+5. Update README, translations and changelogs. Verify the ZIP installs and can be removed in a disposable debug workspace.
+6. Verify that the same reviewed public tools commit supplies the shared workflows in `check.yml`, `release.yml` and `showcase.yml`. Follow the [showcase checklist](#verify-official-release-records) only after approval.
 
 ### Create and verify a project with the shared CLI
 
-Use a reviewed checkout that lists `create` and `publication` in
-`node "$AIDES_COMPONENT_CLI" --help`. If your pin predates these commands,
-keep its package checks and use a separate reviewed tools checkout for the
-new commands until all four workflow references move together.
-
-From a clean template checkout, this alternative creates a local directory.
-Choose an unused path. Review the generated files using the checklist above.
-
-~~~sh
-node "$AIDES_COMPONENT_CLI" create ../comp-minute-notes minute-notes --template "$PWD" --description "Condense meeting notes into action items."
-cd ../comp-minute-notes
-node "$AIDES_COMPONENT_CLI" publication check
-~~~
-
+Use the pinned tools and the local checks in [Development](README.md#development).
 When the actual repository exists, use the GitHub CLI to read back its
 public About and verify
 the owner and repository numeric IDs against the intended repository.
@@ -69,7 +26,7 @@ the check. With separate approval to edit repository metadata, the CLI can
 fill a blank value with `--apply`. Never put that write permission in CI.
 
 ~~~sh
-node "$AIDES_COMPONENT_CLI" publication about Aides-Project/comp-minute-notes
+node "$AIDES_COMPONENT_CLI" publication about Aides-Project/comp-sentry
 ~~~
 
 ## Write for users
@@ -102,23 +59,7 @@ Keep each document within 256 KiB. Missing translations fall back to English.
 Keep English notes in `CHANGELOG.md` and optional translated notes in
 files such as `CHANGELOG.zh-Hans.md`. Use one heading per version, newest
 first. Move changes from Unreleased to the manifest version before tagging.
-The following is a format example only.
-
-~~~markdown
-# Changelog
-
-## Unreleased
-
-## 1.2.0
-
-### Added
-
-- Group action items by owner.
-
-### Upgrade
-
-- Choose a destination in the Area before saving your first list.
-~~~
+Use the existing Sentry release notes as a formatting reference.
 
 Use only relevant categories from Added, Improved, Fixed, Changed, Removed,
 Security and Upgrade. Explain migrations, permission changes and any action
