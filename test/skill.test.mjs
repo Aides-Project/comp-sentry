@@ -65,13 +65,27 @@ test('steps follow the actual release filter and localized native labels in orde
   })
   assert.equal(view.state.page, '1')
   assert.equal(view.state.days, '7')
-  const controls = [view.title, view.configuration.properties.resource.title, '@l10n:page.field.days',
-    '@l10n:page.field.version', '@l10n:page.field.page', issues.name, '@l10n:page.col.id']
+  const detail = view.actions.find(a => a.operation === 'detail')
+  assert.deepEqual(detail.input, {
+    resource:'$state.resource', days:'$state.days', version:'$state.version', id:'$state.id'
+  })
+  const controls = [view.configuration.properties.resource.title, view.title,
+    '@l10n:page.field.days', '@l10n:page.field.version', issues.name, detail.name]
   for (const [language, section] of [['en', english], ['zh-Hans', chinese]]) {
     const labels = json('locales/' + language + '.json')
     const steps = Array.from(section.matchAll(/\*\*(.+?)\*\*/g), match => match[1])
     assert.deepEqual(steps, controls.map(key => labels[key.replace(/^@l10n:/, '')]))
   }
+})
+
+test('the native panel starts on page one and opens details from the current row', () => {
+  assert.match(english, /In Area settings, .*select .*Project and environment/)
+  assert.match(chinese, /在领域设置中.*选择.*项目与环境/)
+  assert.match(english, /Find frequent errors.*starts automatically on page 1/)
+  assert.match(chinese, /查询高频错误.*自动从第 1 页开始/)
+  assert.match(english, /Inspect issue.*row in the current list/)
+  assert.match(chinese, /当前列表的对应行点.*查看问题详情/)
+  assert.doesNotMatch(guide, /set (?:the )?(?:\*\*)?page\b|enter (?:the )?issue ID|设置页码|输入问题 ID/i)
 })
 
 test('only authorized native callers qualify and all result levels exclude event payloads', t => {
