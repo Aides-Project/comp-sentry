@@ -1,16 +1,62 @@
 {
   "schemaVersion": 1,
   "id": "sentry",
-  "name": "sentry",
+  "name": "Sentry",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
+  "minAidesVersion": "0.8.3",
   "description": "Review redacted Sentry issues, regressions and releases by project.",
   "license": "MIT",
+  "keywords": [
+    "Sentry",
+    "error tracking",
+    "regressions",
+    "releases",
+    "stack frames",
+    "错误追踪",
+    "回归",
+    "发布版本",
+    "栈帧"
+  ],
+  "connectors": [
+    {
+      "id": "sentry",
+      "name": "Sentry issues and events",
+      "entry": "connector/sentry.json"
+    }
+  ],
+  "views": [
+    {
+      "id": "sentry",
+      "name": "Sentry error investigation",
+      "entry": "views/sentry.json",
+      "requires": [
+        "connector:sentry"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "sentry",
+      "name": "Sentry unresolved issues",
+      "entry": "widgets/sentry.json",
+      "requires": [
+        "connector:sentry"
+      ]
+    }
+  ],
   "skills": [
     {
-      "id": "example",
-      "name": "Edit prose",
-      "entry": "skills/example/SKILL.md"
+      "id": "sentry",
+      "name": "Find frequent errors by first release",
+      "entry": "skills/sentry/SKILL.md",
+      "aliases": [
+        "Sentry release investigation",
+        "Sentry 版本排查"
+      ],
+      "examples": [
+        "Which frequent errors first appeared in this release?",
+        "列出这个版本首次出现的高频错误"
+      ]
     }
   ]
 }
