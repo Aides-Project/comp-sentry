@@ -73,3 +73,27 @@ test('Comparison rows contain only complete counts and a signed change', () => {
     }
   }
 })
+
+test('A forbidden response carries no counts, detail or fallback operation', () => {
+  const failure = responses.find(row => row.output.status === 'forbidden')
+  assert.ok(failure)
+  assert.deepEqual(failure.output.items, [])
+  const envelope = [
+    'days', 'end', 'environment', 'fetched', 'items', 'organization', 'project',
+    'resource', 'source', 'start', 'status'
+  ]
+  assert.deepEqual(Object.keys(failure.output).sort(), envelope)
+  assert.deepEqual([...summary.output.required].sort(), envelope)
+  assert.deepEqual(Object.keys(summary.output.properties).sort(), [...envelope, 'retryAfter'].sort())
+  assert.equal(summary.output.additionalProperties, false)
+  assert.equal(card.dataSources.length, 1)
+  assert.ok(!Object.hasOwn(card, 'refresh'))
+  assert.ok(!Object.hasOwn(card, 'actions'))
+  const retry = responses.find(row => row.output.status === 'rateLimited')
+  assert.ok(retry.output.retryAfter > 0)
+  assert.deepEqual(retry.output.items, [])
+  const success = responses.find(row => row.output.status === 'ok' && row.output.items[0]?.current === 0)
+  assert.ok(success)
+  assert.equal(success.output.resource, failure.output.resource)
+  assert.notDeepEqual(success.output.items, failure.output.items)
+})
