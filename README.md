@@ -16,7 +16,8 @@ Investigate frequent errors after a release without bringing event logs into Cha
 
 1. Ask a Sentry organization Manager or Admin for a dedicated [internal integration](https://docs.sentry.io/api/guides/create-auth-token/) with read access to Issues & Events only. Get the numeric organization ID, numeric project ID and exact environment from the project owner.
 2. Enable Sentry in your Area. Connect the matching organization in Aides account settings. Use the secure internal integration token field. Choose native display, the reads you need and a resource such as `12/34/production`. Enter your own IDs in place of these synthetic ones. Only add [external mappings](CONNECTION.md) you have verified.
-3. Select that resource in Sentry, leave the first release blank and load page 1 for seven days. Follow the next page number if offered. Restart on page 1 after changing filters. Choose an issue ID from this search to inspect its details. Add the widget on the same connection and resource if you want the weekly comparison.
+3. Set **Project and environment** to that exact resource for **Sentry error investigation**. Leave the first release blank and choose **Find frequent errors** for seven days. Follow the next page if offered. Changing filters restarts the search on page 1. Select an issue in the current list to inspect its details. Enable both the list and detail reads for this step.
+4. Choose **Compare unresolved issues** for all releases over the selected duration. For a weekly comparison, add **Sentry unresolved issues** on the same connection and resource. Choose **Check weekly trend**. The change equals the current count minus the previous count. Open the heading to return to a matching view with a seven-day window, all releases and page 1. Start the next read yourself.
 
 ## Examples
 
@@ -54,6 +55,7 @@ With the candidate CLI, set AIDES_DEBUG_SERVER to a matching debug executable. T
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect dist/sentry-1.0.0.zip
+node test/isolated.mjs dist/sentry-1.0.0.zip
 node "$(dirname "$AIDES_COMPONENT_CLI")/isolated.mts" dist/sentry-1.0.0.zip
 ~~~
 
