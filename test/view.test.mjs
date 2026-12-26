@@ -154,3 +154,18 @@ test('separate frame projection drops nested data, raw event fields and injected
   assert.deepEqual(project(frames, {status:'partial',items:response.items}), [])
   assert.deepEqual(project(block('detail'), {status:'forbidden',items:[]}), [])
 })
+
+test('every instruction, accessible label and result heading uses localized display text', () => {
+  const labels = [page.title, page.accessibility, page.emptyState, page.errorState,
+    page.configuration.properties.resource.title, page.configuration.properties.resource.description]
+  for (const item of controls) {
+    if (item.type === 'text') labels.push(item.text)
+    else labels.push(item.title)
+    if (item.columns) labels.push(...Object.values(item.columns).map(c => c.label))
+    if (item.action && item.type === 'button') assert.equal(item.title, action(item.action).name)
+  }
+  const days = control('days')
+  assert.deepEqual(days.optionLabels, days.options.map(d => '@l10n:page.days.'+d))
+  assert.equal(page.title, '@l10n:view.sentry.name')
+  for (const text of labels) assert.match(text, /^@l10n:(page\.[a-zA-Z.]+|view\.sentry\.name)$/)
+})
