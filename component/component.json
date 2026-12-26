@@ -23,5 +23,15 @@
       "name": "Sentry issues and events",
       "entry": "connector/sentry.json"
     }
+  ],
+  "views": [
+    {
+      "id": "sentry",
+      "name": "Sentry error investigation",
+      "entry": "views/sentry.json",
+      "requires": [
+        "connector:sentry"
+      ]
+    }
   ]
 }
