@@ -1,0 +1,35 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:widget.sentry.name",
+  "target": "sentry",
+  "accessibility": "@l10n:tile.access",
+  "emptyState": "@l10n:tile.empty",
+  "errorState": "@l10n:tile.error",
+  "configuration": {
+    "type": "object",
+    "properties": {
+      "resource": {
+        "type": "string",
+        "minLength": 5,
+        "maxLength": 512,
+        "format": "resource",
+        "title": "@l10n:tile.resource",
+        "description": "@l10n:tile.hint"
+      }
+    },
+    "required": ["resource"],
+    "additionalProperties": false
+  },
+  "dataSources": [
+    {
+      "id": "trend",
+      "name": "@l10n:tile.check",
+      "operation": "trend",
+      "input": { "resource": "$state.resource", "days": "7" }
+    }
+  ],
+  "layout": [
+    { "type": "text", "text": "@l10n:tile.coverage" },
+    { "type": "text", "text": "@l10n:tile.upgrade" }
+  ]
+}

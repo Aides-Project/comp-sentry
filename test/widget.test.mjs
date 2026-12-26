@@ -1,0 +1,75 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import card from '../component/widgets/sentry.json' with { type: 'json' }
+import connector from '../component/connector/sentry.json' with { type: 'json' }
+import cases from './fixtures/contracts.json' with { type: 'json' }
+
+const [summary] = connector.operations.filter(op => op.id === 'trend')
+const responses = cases.filter(row =>
+  row.operation === 'trend' && row.caller === 'widget' && row.output && row.expect === 'accept')
+
+test('The Sentry widget reads a single weekly comparison from the selected project', () => {
+  assert.equal(card.presentationVersion, 4)
+  assert.equal(card.target, 'sentry')
+  assert.deepEqual(card.configuration, {
+    type: 'object', additionalProperties: false, required: ['resource'],
+    properties: { resource: {
+      ...summary.input.properties.resource, title: '@l10n:tile.resource', description: '@l10n:tile.hint'
+    } }
+  })
+  assert.equal(card.configuration.properties.resource.format, 'resource')
+  assert.ok(!Object.hasOwn(card.configuration.properties.resource, 'default'))
+  assert.deepEqual(card.dataSources, [{
+    id: 'trend', operation: 'trend', name: '@l10n:tile.check',
+    input: { resource: '$state.resource', days: '7' }
+  }])
+  assert.ok(summary.input.properties.days.enum.includes(card.dataSources[0].input.days))
+  assert.deepEqual(connector.operations.filter(op => op.availability.includes('widget')), [summary])
+  assert.equal(summary.connection, 'sentry')
+  assert.deepEqual(summary.resources, ['project'])
+  assert.deepEqual(summary.effects, ['read', 'outbound'])
+  assert.deepEqual(summary.execution, {
+    adapter: 'host', version: 1, capability: 'service', action: 'read', profile: { id: 'sentry' }
+  })
+})
+
+test('Only the native foreground card renders results, with no chat, actions or timer', () => {
+  assert.deepEqual(Object.keys(card).sort(), [
+    'accessibility', 'configuration', 'dataSources', 'emptyState', 'errorState',
+    'layout', 'presentationVersion', 'target', 'title'
+  ])
+  assert.equal(card.title, '@l10n:widget.sentry.name')
+  assert.equal(card.accessibility, '@l10n:tile.access')
+  assert.equal(card.emptyState, '@l10n:tile.empty')
+  assert.equal(card.errorState, '@l10n:tile.error')
+  assert.deepEqual(card.layout, [
+    { type: 'text', text: '@l10n:tile.coverage' },
+    { type: 'text', text: '@l10n:tile.upgrade' }
+  ])
+  for (const op of ['issues', 'detail']) {
+    assert.ok(cases.some(row => row.operation === op && row.caller === 'widget' && row.expect === 'deny'))
+  }
+})
+
+test('Comparison rows contain only complete counts and a signed change', () => {
+  const { items } = summary.output.properties
+  assert.equal(items.maxItems, 1)
+  assert.equal(items.items.additionalProperties, false)
+  assert.deepEqual(Object.keys(items.items.properties).sort(), ['current', 'delta', 'previous'])
+  assert.deepEqual([...items.items.required].sort(), ['current', 'delta', 'previous'])
+  for (const { input, output } of responses) {
+    assert.equal(output.source, 'sentry')
+    assert.equal(output.resource, input.resource)
+    assert.deepEqual(output.resource.split('/').slice(0,3), [output.organization, output.project, output.environment])
+    assert.equal(output.days, 7)
+    assert.equal(Date.parse(output.end) - Date.parse(output.start), 7 * 86400000)
+    assert.ok(Date.parse(output.fetched) >= Date.parse(output.end))
+    if (output.status === 'ok') {
+      assert.equal(output.items.length, 1)
+      const [{ current, previous, delta }] = output.items
+      assert.equal(current - previous, delta)
+    } else {
+      assert.deepEqual(output.items, [])
+    }
+  }
+})
