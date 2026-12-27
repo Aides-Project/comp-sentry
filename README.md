@@ -12,6 +12,8 @@ Investigate frequent errors after a release without bringing event logs into Cha
 - Inspect one issue in the same scope. Compare its first release with the latest matching event. See up to 12 redacted stack positions. Confirm before opening a source issue, mapped GitHub commit or matching Vercel deployment. A match alone cannot establish a cause or prove browser access.
 - Compare counts of distinct issues that are still unresolved and were active in either of two adjacent UTC windows. The widget summarizes the latest seven days against the preceding seven. Issues active in both periods contribute to both counts. Past resolution status cannot be reconstructed from this comparison.
 
+In **Edit widgets**, preview **Sentry unresolved issues** in small (1×1), medium (2×1, default) or large (2×2). The preview uses example counts and never contacts Sentry. The small example shows the last seven days. Larger examples also show the preceding seven days and the change.
+
 ## Getting started
 
 1. Ask a Sentry organization Manager or Admin for a dedicated [internal integration](https://docs.sentry.io/api/guides/create-auth-token/) with read access to Issues & Events only. Get the numeric organization ID, numeric project ID and exact environment from the project owner.
@@ -27,7 +29,7 @@ Each page shows up to ten issues. The host checks up to 200 issues per window. F
 
 ## Requirements
 
-Use Aides 0.8.6 or later with presentation v4, the Sentry adapter and matching `service:1`, `ecosystemServices:2` and `serviceGroups:1` on the client and workspace host. Upgrade incompatible devices first. Live reads require network access to Sentry Cloud and a permitted organization. Your organization's service plan, retention and rate limits apply. This component has no public sign-in, self-hosted endpoint or MCP access. If access is unavailable, check eligibility with your administrator.
+Use Aides 0.8.6 or later with presentation v4, the Sentry adapter and matching `service:1`, `ecosystemServices:2`, `serviceGroups:1` and `widgetPresentation:1` on the client and workspace host. Upgrade incompatible devices first. Live reads require network access to Sentry Cloud and a permitted organization. Your organization's service plan, retention and rate limits apply. This component has no public sign-in, self-hosted endpoint or MCP access. If access is unavailable, check eligibility with your administrator.
 
 ## Permissions
 
@@ -37,7 +39,7 @@ Browser links use separate browser permissions. This component cannot close issu
 
 ## Development
 
-Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. Before installation, check that `inspect` lists service v1, ecosystemServices v2 and serviceGroups v1 under hostRequirements.
+Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. The pinned tools cover the published package. To test this unreleased source, use a matching development checkout that supports connectors/ and widget presentation v1. Before installation, check that `inspect` lists service v1, ecosystemServices v2, serviceGroups v1 and widgetPresentation v1 under hostRequirements.
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect

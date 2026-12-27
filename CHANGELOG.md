@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- Preview the weekly unresolved issue count in three widget sizes with offline example data. Upgrade the client and workspace host to Aides 0.8.6 or later. No new permissions are required.
+
 ## 1.0.0
 
 ### Added

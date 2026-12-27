@@ -1,6 +1,22 @@
 {
   "presentationVersion": 4,
   "title": "@l10n:widget.sentry.name",
+  "size": "medium",
+  "widgetPresentation": {
+    "version": 1,
+    "variants": {
+      "small": { "maxRows": 1 },
+      "medium": { "maxRows": 3 },
+      "large": { "maxRows": 6 }
+    },
+    "sample": {
+      "rows": [
+        { "title": "@l10n:tile.sample.current", "value": "@l10n:tile.sample.currentCount" },
+        { "title": "@l10n:tile.sample.previous", "value": "@l10n:tile.sample.previousCount" },
+        { "title": "@l10n:tile.sample.change", "value": "@l10n:tile.sample.delta" }
+      ]
+    }
+  },
   "target": "sentry",
   "accessibility": "@l10n:tile.access",
   "emptyState": "@l10n:tile.empty",

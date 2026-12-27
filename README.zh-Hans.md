@@ -12,6 +12,8 @@
 - 在同一范围内查看单个问题，对照首次发布版本和最近一次匹配的事件，检查最多 12 个脱敏栈帧的位置。确认后可打开原问题、映射的 GitHub 提交或吻合的 Vercel 部署。匹配本身无法证明因果关系或浏览器访问权限。
 - 比较相邻两个 UTC 时间段内出现且当前仍未解决的问题数。小组件对照最近七天与此前七天。每期内按问题去重，两期都出现的问题各计一次。无法据此还原过去的解决状态。
 
+在**编辑小组件**中预览 **Sentry 未解决问题**，可选小号（1×1）、中号（2×1，默认）和大号（2×2）。预览使用虚构的问题数，不会连接 Sentry。小号示例显示最近七天的问题数，中号和大号示例还显示此前七天的问题数和变化量。
+
 ## 开始使用 {#getting-started}
 
 1. 请 Sentry 组织的 Manager 或 Admin 创建专用[内部集成](https://docs.sentry.io/api/guides/create-auth-token/)，只授予问题和事件的读取权限。向项目负责人确认组织数字 ID、项目数字 ID 和准确的环境名称。
@@ -27,7 +29,7 @@
 
 ## 使用条件 {#requirements}
 
-使用 Aides 0.8.6 或更高版本。客户端和工作区主机须支持第 4 版原生页面、Sentry 适配器和相同的 `service:1`、`ecosystemServices:2`、`serviceGroups:1`。请先升级不兼容的设备。实际读取需能访问 Sentry Cloud 且组织已授权。费用、数据保留期与限流遵循组织的服务方案。本组件未开放公开登录、自托管地址或 MCP。无法连接时请让管理员核查资格。
+使用 Aides 0.8.6 或更高版本。客户端和工作区主机须支持第 4 版原生页面、Sentry 适配器和相同的 `service:1`、`ecosystemServices:2`、`serviceGroups:1` 和 `widgetPresentation:1`。请先升级不兼容的设备。实际读取需能访问 Sentry Cloud 且组织已授权。费用、数据保留期与限流遵循组织的服务方案。本组件未开放公开登录、自托管地址或 MCP。无法连接时请让管理员核查资格。
 
 ## 权限 {#permissions}
 
@@ -37,7 +39,7 @@
 
 ## 开发 {#development}
 
-使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)中 cli/index.mts 的绝对路径，CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)运行检查。指定配套调试服务端，在空工作区测试安装。授权实测见[连接清单](CONNECTION.md)。安装前确认 `inspect` 的 hostRequirements 包含 service v1、ecosystemServices v2 和 serviceGroups v1。
+使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)中 cli/index.mts 的绝对路径，CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)运行检查。指定配套调试服务端，在空工作区测试安装。授权实测见[连接清单](CONNECTION.md)。固定工具适用于已发布包。测试本次未发布的源码时，请使用支持 connectors/ 和第 1 版小组件展示协议的配套开发工具。安装前确认 `inspect` 的 hostRequirements 包含 service v1、ecosystemServices v2、serviceGroups v1 和 widgetPresentation v1。
 
 ## 贡献 {#contributing}
 

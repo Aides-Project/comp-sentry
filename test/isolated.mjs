@@ -19,7 +19,7 @@ const run = (...args) => JSON.parse(execFileSync(process.execPath, [cli, ...args
 assert.equal(run('verify', zip, zip + '.sha256').ok, true)
 const { manifest, hostRequirements } = run('inspect', zip)
 assert.equal(manifest.id, 'sentry')
-assert.deepEqual(hostRequirements, { service: 1, ecosystemServices: 2, serviceGroups: 1 })
+assert.deepEqual(hostRequirements, { service: 1, ecosystemServices: 2, serviceGroups: 1, widgetPresentation: 1 })
 
 const listener = createServer().listen(0, '127.0.0.1')
 await once(listener, 'listening')
@@ -90,6 +90,23 @@ try {
   const [installed] = (await catalog()).installations
   const entry = manifest.id
   const read = path => JSON.parse(readFileSync(new URL('../component/' + path, import.meta.url)))
+  // Preview needs neither a connection nor a project. Only negotiated clients see it.
+  const [widget] = manifest.widgets
+  const { size, widgetPresentation } = read(widget.entry)
+  assert.deepEqual(installed.widgetTemplates, { [widget.id]: { size, widgetPresentation } })
+  for (const lang of ['en', 'zh-Hans']) {
+    const copy = read('locales/' + lang + '.json')
+    for (const row of widgetPresentation.sample.rows) for (const ref of Object.values(row)) {
+      const key = ref.slice('@l10n:'.length)
+      assert.ok(copy[key])
+      assert.equal(installed.locales[lang][key], copy[key])
+    }
+  }
+  const older = structuredClone(manageRequest('catalog', { area, localeCapability: 3 }, hostRequirements))
+  delete older.hostCapabilities.widgetPresentation
+  const [fallback] = (await call('components/manage', older)).installations
+  assert.equal(fallback.widgetTemplates, undefined)
+  assert.equal(fallback.hostRequirements.widgetPresentation, undefined)
   const source = read(manifest.connectors[0].entry)
   const ops = source.operations.map(op => op.id).sort()
   const purposes = installed.connectors[entry].purposeUses
@@ -155,7 +172,9 @@ try {
     for (const principal of [peer, host]) {
       token = principal.token
       const { page } = await api('page', scope)
-      assert.deepEqual(page, read(surface.entry))
+      const expected = read(surface.entry)
+      if (kind === 'widget') delete expected.widgetPresentation
+      assert.deepEqual(page, expected)
       const live = await catalog()
       const [active] = live.installations
       const linked = live.connections.find(c => c.id === connection)

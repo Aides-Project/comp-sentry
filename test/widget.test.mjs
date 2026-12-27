@@ -2,6 +2,8 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import card from '../component/widgets/sentry.json' with { type: 'json' }
 import connector from '../component/connectors/sentry.json' with { type: 'json' }
+import english from '../component/locales/en.json' with { type: 'json' }
+import chinese from '../component/locales/zh-Hans.json' with { type: 'json' }
 import cases from './fixtures/contracts.json' with { type: 'json' }
 
 const [summary] = connector.operations.filter(op => op.id === 'trend')
@@ -36,7 +38,7 @@ test('The Sentry widget reads a single weekly comparison from the selected proje
 test('Only the native foreground card renders results, with no chat, actions or timer', () => {
   assert.deepEqual(Object.keys(card).sort(), [
     'accessibility', 'configuration', 'dataSources', 'emptyState', 'errorState',
-    'layout', 'presentationVersion', 'target', 'title'
+    'layout', 'presentationVersion', 'size', 'target', 'title', 'widgetPresentation'
   ])
   assert.equal(card.title, '@l10n:widget.sentry.name')
   assert.equal(card.accessibility, '@l10n:tile.access')
@@ -48,6 +50,26 @@ test('Only the native foreground card renders results, with no chat, actions or 
   ])
   for (const op of ['issues', 'detail']) {
     assert.ok(cases.some(row => row.operation === op && row.caller === 'widget' && row.expect === 'deny'))
+  }
+})
+
+test('All three widget sizes preview a localized weekly comparison without a project', () => {
+  assert.equal(card.size, 'medium')
+  const { version, variants, sample } = card.widgetPresentation
+  assert.equal(version, 1)
+  assert.deepEqual(variants, { small: { maxRows: 1 }, medium: { maxRows: 3 }, large: { maxRows: 6 } })
+  assert.equal(sample.rows.length, 3)
+  for (const [copy, unit] of [[english, 'issues'], [chinese, '个问题']]) {
+    const counts = sample.rows.map(row => {
+      assert.deepEqual(Object.keys(row).sort(), ['title', 'value'])
+      const label = ref => copy[ref.replace(/^@l10n:/, '')]
+      assert.ok(label(row.title)?.trim())
+      const [count, suffix] = label(row.value).split(' ')
+      assert.equal(suffix, unit)
+      return count
+    })
+    assert.deepEqual(counts, ['12', '9', '+3'])
+    assert.equal(Number(counts[0]) - Number(counts[1]), Number(counts[2]))
   }
 })
 
