@@ -27,7 +27,7 @@
 
 ## 使用条件 {#requirements}
 
-使用 Aides 0.8.3 或更高版本。客户端和工作区主机须支持第 4 版原生页面、Sentry 适配器和相同的 `service:1`、`ecosystemServices:2`、`serviceGroups:1`。请先升级不兼容的设备。实际读取需能访问 Sentry Cloud 且组织已授权。费用、数据保留期与限流遵循组织的服务方案。本组件未开放公开登录、自托管地址或 MCP。无法连接时请让管理员核查资格。
+使用 Aides 0.8.6 或更高版本。客户端和工作区主机须支持第 4 版原生页面、Sentry 适配器和相同的 `service:1`、`ecosystemServices:2`、`serviceGroups:1`。请先升级不兼容的设备。实际读取需能访问 Sentry Cloud 且组织已授权。费用、数据保留期与限流遵循组织的服务方案。本组件未开放公开登录、自托管地址或 MCP。无法连接时请让管理员核查资格。
 
 ## 权限 {#permissions}
 

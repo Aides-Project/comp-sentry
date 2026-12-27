@@ -27,7 +27,7 @@ Each page shows up to ten issues. The host checks up to 200 issues per window. F
 
 ## Requirements
 
-Use Aides 0.8.3 or later with presentation v4, the Sentry adapter and matching `service:1`, `ecosystemServices:2` and `serviceGroups:1` on the client and workspace host. Upgrade incompatible devices first. Live reads require network access to Sentry Cloud and a permitted organization. Your organization's service plan, retention and rate limits apply. This component has no public sign-in, self-hosted endpoint or MCP access. If access is unavailable, check eligibility with your administrator.
+Use Aides 0.8.6 or later with presentation v4, the Sentry adapter and matching `service:1`, `ecosystemServices:2` and `serviceGroups:1` on the client and workspace host. Upgrade incompatible devices first. Live reads require network access to Sentry Cloud and a permitted organization. Your organization's service plan, retention and rate limits apply. This component has no public sign-in, self-hosted endpoint or MCP access. If access is unavailable, check eligibility with your administrator.
 
 ## Permissions
 

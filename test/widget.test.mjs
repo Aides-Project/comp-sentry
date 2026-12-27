@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import card from '../component/widgets/sentry.json' with { type: 'json' }
-import connector from '../component/connector/sentry.json' with { type: 'json' }
+import connector from '../component/connectors/sentry.json' with { type: 'json' }
 import cases from './fixtures/contracts.json' with { type: 'json' }
 
 const [summary] = connector.operations.filter(op => op.id === 'trend')

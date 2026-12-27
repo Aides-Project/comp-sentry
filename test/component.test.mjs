@@ -1,14 +1,14 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import manifest from '../component/component.json' with { type: 'json' }
-import connector from '../component/connector/sentry.json' with { type: 'json' }
+import connector from '../component/connectors/sentry.json' with { type: 'json' }
 import fixtures from './fixtures/contracts.json' with { type: 'json' }
 
 test('The only connection is the reviewed Sentry Cloud service', () => {
   assert.equal(manifest.id, 'sentry')
   assert.equal(manifest.schemaVersion, 1)
-  assert.equal(manifest.minAidesVersion, '0.8.3')
-  assert.deepEqual(manifest.connectors, [{id:'sentry', name:'Sentry issues and events', entry:'connector/sentry.json'}])
+  assert.equal(manifest.minAidesVersion, '0.8.6')
+  assert.deepEqual(manifest.connectors, [{id:'sentry', name:'Sentry issues and events', entry:'connectors/sentry.json'}])
   assert.deepEqual(Object.keys(connector).sort(), ['connections','operations','resources'])
   assert.deepEqual(connector.connections, [{id:'sentry', origin:'https://sentry.io'}])
   assert.deepEqual(connector.resources, [{id:'project', type:'resource'}])
